@@ -1,0 +1,590 @@
+---
+import ArticlePage from '@/components/articles/ArticlePage.astro';
+import ArticleClosingNote from '@/components/articles/ArticleClosingNote.astro';
+import ArticlePreviewCard from '@/components/ui/ArticlePreviewCard.astro';
+import ArticleImage from '@/components/ui/ArticleImage.astro';
+import coventGardenTrees from '@/assets/articles/london/covent-garden-christmas-trees-bells.webp';
+import mimiMeiFairCar from '@/assets/articles/london/mimi-mei-fair-christmas-car.webp';
+import leadenhallMarket from '@/assets/articles/london/leadenhall-market-christmas.webp';
+import leadenhallSnowfall from '@/assets/articles/london/leadenhall-market-snowfall.webp';
+import annabelsMayfair from '@/assets/articles/london/annabels-mayfair-christmas.webp';
+import cartierBondStreet from '@/assets/articles/london/cartier-new-bond-street-christmas.webp';
+import ralphsPhoneBox from '@/assets/articles/london/ralphs-coffee-red-phone-box.webp';
+import diorBondStreet from '@/assets/articles/london/dior-new-bond-street-christmas.webp';
+import selfridgesInterior from '@/assets/articles/london/selfridges-christmas-interior.webp';
+import burlingtonArcade from '@/assets/articles/london/burlington-arcade-christmas.webp';
+import mercatoMayfair from '@/assets/articles/london/mercato-mayfair-christmas.webp';
+import harrodsNight from '@/assets/articles/london/harrods-christmas-lights-night.webp';
+import harrodsEscalators from '@/assets/articles/london/harrods-egyptian-escalators.webp';
+import fortnumTins from '@/assets/articles/london/fortnum-and-mason-tins.webp';
+import fortnumChristmas from '@/assets/articles/london/fortnum-and-mason-christmas-display.webp';
+import harryPotterLights from '@/assets/articles/london/harry-potter-christmas-lights-london.webp';
+import regentStreetAngels from '@/assets/articles/london/regent-street-christmas-angels.webp';
+import winterRiverStalls from '@/assets/articles/london/winter-by-the-river-market-stalls.webp';
+import winterRiverBridge from '@/assets/articles/london/winter-by-the-river-tower-bridge.webp';
+import stKatharineCarollers from '@/assets/articles/london/st-katharine-docks-christmas-carollers.webp';
+import royalExchange from '@/assets/articles/london/royal-exchange-christmas-courtyard.webp';
+import sevenDialsMarket from '@/assets/articles/london/seven-dials-market-christmas.webp';
+import somersetHouseSkating from '@/assets/articles/london/somerset-house-ice-skating.webp';
+import hogwartsModel from '@/assets/articles/london/hogwarts-in-the-snow-castle-model.webp';
+import hogwartsChess from '@/assets/articles/london/hogwarts-in-the-snow-great-hall-chess.webp';
+import { articleHref, articlesForDestination, getArticle } from '@/domains/articles/catalog';
+
+const mapLink = 'text-[#69746E] underline underline-offset-2 hover:text-[#4a534f]';
+const article = getArticle('christmas-in-london')!;
+// Other England articles first, then the other Christmas guides
+const relatedArticles = [
+  ...articlesForDestination('england').filter((a) => a.slug !== article.slug),
+  getArticle('christmas-in-paris')!,
+  getArticle('bruges-christmas-markets')!,
+].map((a) => ({
+  href: articleHref(a.slug),
+  image: a.image,
+  category: a.category,
+  title: a.title,
+  alt: a.alt,
+  comingSoon: a.comingSoon,
+}));
+const sections = [
+  { navTitle: 'Intro', target: 'section-intro' },
+  { navTitle: 'Christmas Streets & Lights', target: 'lights' },
+  {
+    navTitle: 'Christmas Decorations & Photo Spots',
+    target: 'photo-spots',
+    children: [
+      { navTitle: 'Covent Garden', target: 'spot-1' },
+      { navTitle: 'Cartier – New Bond Street', target: 'spot-2' },
+      { navTitle: 'Dior – New Bond Street', target: 'spot-3' },
+      { navTitle: 'Annabel’s – Mayfair', target: 'spot-4' },
+      { navTitle: 'MiMi Mei Fair – Curzon Street', target: 'spot-5' },
+      { navTitle: 'Leadenhall Market', target: 'spot-6' },
+    ],
+  },
+  {
+    navTitle: 'Christmas Shopping & Beautiful Stores',
+    target: 'shopping',
+    children: [
+      { navTitle: 'Harrods – Knightsbridge', target: 'shop-1' },
+      { navTitle: 'Fortnum & Mason – Piccadilly', target: 'shop-2' },
+      { navTitle: 'Selfridges – Oxford Street', target: 'shop-3' },
+      { navTitle: 'Burlington Arcade – Mayfair', target: 'shop-4' },
+      { navTitle: 'The Royal Exchange – City of London', target: 'shop-5' },
+    ],
+  },
+  {
+    navTitle: 'Christmas Markets in London',
+    target: 'christmas-markets',
+    children: [
+      { navTitle: 'St Katharine Docks Christmas Market', target: 'market-1' },
+      { navTitle: 'Winter by the River – London Bridge City', target: 'market-2' },
+      { navTitle: 'Leicester Square Christmas Market', target: 'market-3' },
+      { navTitle: 'Trafalgar Square Christmas Market', target: 'market-4' },
+    ],
+  },
+  {
+    navTitle: 'Festive Food Halls',
+    target: 'food-halls',
+    children: [
+      { navTitle: 'Mercato Mayfair', target: 'food-1' },
+      { navTitle: 'Seven Dials Market – Covent Garden', target: 'food-2' },
+    ],
+  },
+  {
+    navTitle: 'Christmas Activities & Experiences',
+    target: 'activities',
+    children: [
+      { navTitle: 'Somerset House – Christmas Ice Skating', target: 'activity-1' },
+      { navTitle: 'Warner Bros. Studio Tour London – Hogwarts in the Snow', target: 'activity-2' },
+      { navTitle: 'Hyde Park Winter Wonderland', target: 'activity-3' },
+      { navTitle: 'Christmas Afternoon Tea', target: 'activity-4' },
+    ],
+  },
+  { navTitle: 'Where to Eat in London', target: 'where-to-eat' },
+  { navTitle: 'Where to Stay in London', target: 'where-to-stay' },
+  {
+    navTitle: 'Q&A – Christmas in London',
+    target: 'faq',
+    children: [
+      { navTitle: '1. When is the best time to visit London for Christmas?', target: 'faq-0' },
+      { navTitle: '2. How many days do you need in London at Christmas?', target: 'faq-1' },
+      { navTitle: '3. Is London worth visiting at Christmas?', target: 'faq-2' },
+      { navTitle: '4. Are Christmas markets in London free to enter?', target: 'faq-3' },
+      { navTitle: '5. Is London expensive to visit at Christmas?', target: 'faq-4' },
+      { navTitle: '6. What is the weather like in London in December?', target: 'faq-5' },
+      { navTitle: '7. Is London very crowded during the Christmas season?', target: 'faq-6' },
+      { navTitle: '8. Are shops, restaurants, and attractions open on Christmas Day?', target: 'faq-7' },
+      { navTitle: '9. What is the best area to stay in London during Christmas?', target: 'faq-8' },
+    ],
+  },
+  { navTitle: 'Before You Go', target: 'before-you-go' },
+] as const;
+---
+
+<ArticlePage article={article} sections={sections}>
+  <ArticleImage
+    slot="title-media"
+    src={article.lcpImage!}
+    alt="Giant golden bells, red baubles and a mirror ball hanging in Covent Garden Market at Christmas"
+    caption="Christmas decorations in Covent Garden"
+    figureClass="mb-6 max-w-3xl md:mb-8"
+    imgClass="aspect-[5/4] object-cover"
+    priority
+  />
+
+  <div class="max-w-3xl">
+    <ArticleImage
+      src={harryPotterLights}
+      alt="Harry Potter-themed Christmas lights hanging over Oxford Street at night"
+      caption="Harry Potter-themed Christmas lights on Oxford Street"
+      imgClass="aspect-[5/4] object-cover"
+    />
+  </div>
+
+  <section id="lights" class="scroll-mt-nav">
+    <div class="mb-5 max-w-3xl text-black md:mb-6">
+      <h2 class="text-xl md:text-2xl font-semibold text-neutral-900 mb-4">Christmas Streets &amp; Lights</h2>
+    </div>
+    <div class="article-prose max-w-3xl text-black/80 [&_p]:mb-5 [&_p:last-child]:mb-0">
+      <p>One of the best ways to experience London at Christmas is to explore its beautifully illuminated streets after sunset. From the iconic displays along Regent Street and Oxford Street to the festive decorations of Carnaby Street and New Bond Street, the city takes on a completely different atmosphere once the Christmas lights come on.</p>
+      <p>Keep in mind, though, that this is also one of the busiest times of the day in central London. The streets can get extremely crowded, especially around the most popular Christmas displays, so be prepared for busy sidewalks, plenty of people, and a little patience. If you’re planning to take photos with the Christmas lights in the background, always be mindful of your surroundings and, most importantly, watch out for passing traffic. Buses and cars continue to move through these busy streets, even when everyone is focused on getting the perfect shot. Take your time, stay safe, and enjoy the experience — after all, the goal is to leave London with beautiful Christmas memories!</p>
+      <p><strong>A little extra tip for 2026:</strong> Oxford Street has introduced a new traffic-free section between Orchard Street and Great Portland Street, making it easier to explore this part of the street on foot. The nearly one-kilometer stretch has been closed to cars, buses, taxis, bicycles, and other vehicles since October 26, 2026. This makes the Christmas lights experience along this section even more enjoyable, with more room to walk around and take in the festive atmosphere.</p>
+      <ArticleImage
+        src={regentStreetAngels}
+        alt="The illuminated Christmas angels hanging over Regent Street at night"
+        caption="The Christmas angels on Regent Street"
+        imgClass="aspect-[2/3] object-cover"
+      />
+    </div>
+  </section>
+
+  <section id="photo-spots" class="scroll-mt-nav">
+    <div class="mb-5 max-w-3xl text-black md:mb-6">
+      <h2 class="text-xl md:text-2xl font-semibold text-neutral-900 mb-4">Most Beautiful Christmas Decorations &amp; Photo Spots in London</h2>
+    </div>
+    <div class="article-prose max-w-3xl text-black/80 [&_p]:mb-5 [&_p:last-child]:mb-0">
+      <section>
+        <h3 id="spot-1" class="mb-4 scroll-mt-nav text-lg font-semibold text-neutral-900 md:text-xl">Covent Garden</h3>
+        <p>Covent Garden is always a must-visit during the Christmas season. This year, the decorations follow the theme The Theatre of Christmas, featuring beautiful Christmas trees inspired by famous West End productions. You’ll also find the iconic giant golden bells, oversized baubles, and sparkling mirror balls hanging above the historic Market Building, along with the impressive Christmas tree in the Piazza.</p>
+        <p>While the decorations are certainly beautiful, I have to say that, from the photos I’ve seen of previous years, the vintage Santa’s Sleigh looked even more spectacular. It was such a charming and unique Christmas photo spot, and I wish it had returned this year!</p>
+        <ArticleImage
+          src={coventGardenTrees}
+          alt="Christmas trees and giant golden bells inside Covent Garden Market"
+          caption="The Theatre of Christmas trees in Covent Garden"
+          imgClass="aspect-[5/4] object-cover"
+        />
+      </section>
+      <section class="mt-12">
+        <h3 id="spot-2" class="mb-4 scroll-mt-nav text-lg font-semibold text-neutral-900 md:text-xl">Cartier – New Bond Street</h3>
+        <p>Cartier on New Bond Street is one of London’s most iconic and Instagram-worthy Christmas photo spots. Its signature red boutique gets a spectacular festive makeover every year, making it a must-see during the Christmas season. While you’re there, don’t miss Ralph Lauren and Ralph’s Coffee just across from Cartier.</p>
+        <p>If you’re hoping to get the iconic photo with the red telephone box outside Ralph’s Coffee, I’d recommend visiting early in the morning, around the time the café opens. The red phone box is now simply a photo spot, with no working telephone inside, and arriving early means fewer people around and a much better chance of getting your perfect shot!</p>
+        <div class="grid grid-cols-2 gap-3 md:gap-4">
+          <ArticleImage
+            src={cartierBondStreet}
+            alt="Cartier’s New Bond Street boutique decorated for Christmas with a giant panther and gift boxes"
+            caption="Cartier on New Bond Street at Christmas"
+            imgClass="aspect-[2/3] object-cover"
+          />
+          <ArticleImage
+            src={ralphsPhoneBox}
+            alt="The red telephone box outside Ralph’s Coffee, opposite Cartier on New Bond Street"
+            caption="The red phone box outside Ralph’s Coffee"
+            imgClass="aspect-[2/3] object-cover"
+          />
+        </div>
+      </section>
+      <section class="mt-12">
+        <h3 id="spot-3" class="mb-4 scroll-mt-nav text-lg font-semibold text-neutral-900 md:text-xl">Dior – New Bond Street</h3>
+        <p>Every Christmas, Dior transforms its New Bond Street boutique with beautiful and imaginative festive decorations, bringing a fresh concept to its iconic storefront each year. For 2026, the theme is Christian Dior’s Night in Color, inspired by a magical animated film. The display feels like stepping into a miniature House of Dior, with charming dollhouse-inspired scenes, snowy rooftops, and golden lights adorning the façade. It’s definitely one of the most beautiful Christmas displays to look out for in London!</p>
+        <ArticleImage
+          src={diorBondStreet}
+          alt="Dior’s New Bond Street boutique decorated for Christmas with toy soldiers and golden garlands"
+          caption="Dior on New Bond Street at Christmas"
+          imgClass="aspect-[2/3] object-cover"
+        />
+      </section>
+      <section class="mt-12">
+        <h3 id="spot-4" class="mb-4 scroll-mt-nav text-lg font-semibold text-neutral-900 md:text-xl">Annabel’s – Mayfair</h3>
+        <p>Annabel’s is one of London’s most exclusive private members’ clubs, featuring elegant restaurants, bars, and even its own nightclub. Located in a beautiful Georgian townhouse on Berkeley Square, it’s famous for its extravagant interiors and spectacular Christmas decorations covering the exterior. Even if you can’t go inside, it’s worth stopping by to admire the festive façade and take a few photos.</p>
+        <p>And trust me, pictures don’t do this place justice! I honestly didn’t expect to be so impressed, but seeing it in person was something else. It’s even more beautiful than the photos suggest!</p>
+        <ArticleImage
+          src={annabelsMayfair}
+          alt="The festive blue and gold façade of Annabel’s on Berkeley Square, Mayfair"
+          caption="Annabel’s festive façade in Mayfair"
+          imgClass="aspect-[4/5] object-cover"
+        />
+      </section>
+      <section class="mt-12">
+        <h3 id="spot-5" class="mb-4 scroll-mt-nav text-lg font-semibold text-neutral-900 md:text-xl">MiMi Mei Fair – Curzon Street</h3>
+        <p>One of London’s cutest Christmas photo spots can be found right outside MiMi Mei Fair, a beautiful Chinese restaurant in Mayfair. Look out for the iconic red vintage car, decorated with an extravagant display of colorful Christmas baubles, presents, and festive greenery. It’s a lovely spot for photos, and you can always combine your visit with lunch or dinner at the restaurant!</p>
+        <ArticleImage
+          src={mimiMeiFairCar}
+          alt="A red vintage car covered in Christmas baubles and presents outside MiMi Mei Fair in Mayfair"
+          caption="The Christmas car outside MiMi Mei Fair"
+          imgClass="aspect-[4/5] object-cover"
+        />
+      </section>
+      <section class="mt-12">
+        <h3 id="spot-6" class="mb-4 scroll-mt-nav text-lg font-semibold text-neutral-900 md:text-xl">Leadenhall Market</h3>
+        <p>Leadenhall Market is a beautiful historic covered market in the City of London, known for its stunning Victorian architecture and charming little shops and restaurants. I haven’t visited outside the Christmas season, but I can imagine that the festive decorations make this already beautiful place even more adorable!</p>
+        <p>One of the highlights is the artificial snowfall, which takes place four times a day at 12 pm, 2 pm, 4 pm, and 6 pm. Each session lasts around five minutes. Just keep in mind that this is artificial foam snow rather than real snow, but it still creates a lovely festive atmosphere and a great photo opportunity!</p>
+        <ArticleImage
+          src={leadenhallMarket}
+          alt="A Christmas tree and giant baubles inside Leadenhall Market in the City of London"
+          caption="Leadenhall Market at Christmas"
+          imgClass="aspect-[5/4] object-cover"
+        />
+        <ArticleImage
+          src={leadenhallSnowfall}
+          alt="Artificial snow falling over giant baubles at Leadenhall Market"
+          caption="The artificial snowfall at Leadenhall Market"
+          imgClass="aspect-[4/5] object-cover"
+        />
+      </section>
+    </div>
+  </section>
+
+  <section id="shopping" class="scroll-mt-nav">
+    <div class="mb-5 max-w-3xl text-black md:mb-6">
+      <h2 class="text-xl md:text-2xl font-semibold text-neutral-900 mb-4">Christmas Shopping &amp; Beautiful Stores</h2>
+    </div>
+    <div class="article-prose max-w-3xl text-black/80 [&_p]:mb-5 [&_p:last-child]:mb-0">
+      <section>
+        <h3 id="shop-1" class="mb-4 scroll-mt-nav text-lg font-semibold text-neutral-900 md:text-xl">Harrods – Knightsbridge</h3>
+        <p>A visit to Harrods is a must during Christmas in London. The iconic department store looks particularly spectacular at night, when its entire exterior is illuminated with thousands of sparkling lights. Once inside, don’t miss the famous Egyptian Escalators, one of the store’s most distinctive architectural features. They’re definitely one of the highlights of Harrods!</p>
+        <ArticleImage
+          src={harrodsNight}
+          alt="Harrods in Knightsbridge illuminated with thousands of lights at night"
+          caption="Harrods lit up at night"
+          imgClass="aspect-[5/4] object-cover"
+        />
+        <ArticleImage
+          src={harrodsEscalators}
+          alt="The Egyptian Escalators inside Harrods"
+          caption="The Egyptian Escalators at Harrods"
+          imgClass="aspect-[4/5] object-cover"
+        />
+      </section>
+      <section class="mt-12">
+        <h3 id="shop-2" class="mb-4 scroll-mt-nav text-lg font-semibold text-neutral-900 md:text-xl">Fortnum &amp; Mason – Piccadilly</h3>
+        <p>Fortnum &amp; Mason is an absolute dream for anyone who loves beautiful food gifts. From its iconic tea tins and beautifully designed biscuit boxes to chocolates, preserves, sweets, and delicious festive treats, there’s so much to discover. I visited the Piccadilly flagship store, and trust me, it’s almost impossible to leave empty-handed! The packaging is so beautiful that you’ll want to take home almost everything.</p>
+        <div class="grid grid-cols-2 gap-3 md:gap-4">
+          <ArticleImage
+            src={fortnumTins}
+            alt="Colorful tins of treats stacked on a display at Fortnum & Mason, Piccadilly"
+            caption="Colorful tins at Fortnum & Mason"
+            imgClass="aspect-[2/3] object-cover"
+          />
+          <ArticleImage
+            src={fortnumChristmas}
+            alt="A festive display of mince pies and Christmas decorations at Fortnum & Mason"
+            caption="Festive treats at Fortnum & Mason"
+            imgClass="aspect-[2/3] object-cover"
+          />
+        </div>
+      </section>
+      <section class="mt-12">
+        <h3 id="shop-3" class="mb-4 scroll-mt-nav text-lg font-semibold text-neutral-900 md:text-xl">Selfridges – Oxford Street</h3>
+        <p>Selfridges is another iconic London department store worth visiting during the festive season. Its impressive Christmas window displays and oversized Christmas baubles make the exterior especially eye-catching, adding a lovely festive touch to Oxford Street.</p>
+        <ArticleImage
+          src={selfridgesInterior}
+          alt="Giant mirror balls and Christmas garlands inside Selfridges on Oxford Street"
+          caption="Christmas decorations inside Selfridges"
+          imgClass="aspect-[2/3] object-cover"
+        />
+      </section>
+      <section class="mt-12">
+        <h3 id="shop-4" class="mb-4 scroll-mt-nav text-lg font-semibold text-neutral-900 md:text-xl">Burlington Arcade – Mayfair</h3>
+        <p>Burlington Arcade is one of London’s most charming historic shopping arcades, dating back to 1819. With its beautiful covered walkway and elegant boutiques, it’s the perfect place for a little luxury shopping and window browsing. And if you’d like a taste of Paris while exploring London, stop by Ladurée for its famous macarons or a lovely hot chocolate.</p>
+        <ArticleImage
+          src={burlingtonArcade}
+          alt="The entrance to Burlington Arcade in Mayfair with Christmas trees"
+          caption="Burlington Arcade at Christmas"
+          imgClass="aspect-[4/5] object-cover"
+        />
+      </section>
+      <section class="mt-12">
+        <h3 id="shop-5" class="mb-4 scroll-mt-nav text-lg font-semibold text-neutral-900 md:text-xl">The Royal Exchange – City of London</h3>
+        <p>The Royal Exchange is a beautiful historic building with an impressive central courtyard, now home to a collection of luxury boutiques, cafés, and restaurants. If you’re looking for a lovely festive stop while exploring the City, don’t miss Engel Bar, where you can enjoy a special Christmas Afternoon Tea in an elegant setting.</p>
+        <ArticleImage
+          src={royalExchange}
+          alt="The central courtyard of The Royal Exchange decorated with Christmas garlands"
+          caption="The Royal Exchange courtyard at Christmas"
+          imgClass="aspect-[5/4] object-cover"
+        />
+      </section>
+    </div>
+  </section>
+
+  <section id="christmas-markets" class="scroll-mt-nav">
+    <div class="mb-5 max-w-3xl text-black md:mb-6">
+      <h2 class="text-xl md:text-2xl font-semibold text-neutral-900 mb-4">Christmas Markets in London</h2>
+    </div>
+    <div class="article-prose max-w-3xl text-black/80 [&_p]:mb-5 [&_p:last-child]:mb-0">
+      <section>
+        <h3 id="market-1" class="mb-4 scroll-mt-nav text-lg font-semibold text-neutral-900 md:text-xl">St Katharine Docks Christmas Market</h3>
+        <p>If you’re visiting Tower Bridge, it’s worth taking a little detour to St Katharine Docks, where you’ll find a small Christmas market set beside the picturesque marina. It’s a lovely spot for a short stroll and a festive stop while exploring the area.</p>
+        <p><strong>Dates:</strong> November 7, 2026 – January 3, 2027</p>
+        <p><strong>Entry:</strong> Free</p>
+        <ArticleImage
+          src={stKatharineCarollers}
+          alt="Christmas caroller figures beside a red phone box and post box at St Katharine Docks"
+          caption="Christmas carollers at St Katharine Docks"
+          imgClass="aspect-[2/3] object-cover"
+        />
+      </section>
+      <section class="mt-12">
+        <h3 id="market-2" class="mb-4 scroll-mt-nav text-lg font-semibold text-neutral-900 md:text-xl">Winter by the River – London Bridge City</h3>
+        <p>This is by far my favorite Christmas market in London! In my opinion, it has the most beautiful setting of all, with its festive stalls stretching along the River Thames and the iconic Tower Bridge in the background.</p>
+        <p>I’d recommend visiting shortly before sunset or during the blue hour, just as the daylight fades. If the weather is on your side, you’ll have the chance to capture some truly beautiful photos of the Christmas market and Tower Bridge, with the warm festive lights creating a stunning contrast against the evening sky. It’s easily one of the most beautiful Christmas views in London!</p>
+        <p><strong>Dates:</strong> November 10, 2026 – January 3, 2027</p>
+        <p><strong>Entry:</strong> Free</p>
+        <div class="grid grid-cols-2 gap-3 md:gap-4">
+          <ArticleImage
+            src={winterRiverStalls}
+            alt="Christmas market stalls along the River Thames at Winter by the River, London Bridge City"
+            caption="Winter by the River Christmas market"
+            imgClass="aspect-[4/5] object-cover"
+          />
+          <ArticleImage
+            src={winterRiverBridge}
+            alt="Tower Bridge at sunset seen from the Winter by the River Christmas market"
+            caption="Tower Bridge at sunset from the market"
+            imgClass="aspect-[4/5] object-cover"
+          />
+        </div>
+      </section>
+      <section class="mt-12">
+        <h3 id="market-3" class="mb-4 scroll-mt-nav text-lg font-semibold text-neutral-900 md:text-xl">Leicester Square Christmas Market</h3>
+        <p>Located right in the heart of London’s West End, Leicester Square hosts a charming Christmas market with traditional wooden chalets, festive food, and seasonal treats. It’s also home to Skate Leicester Square, an outdoor ice rink that adds even more festive atmosphere to the square.</p>
+        <p><strong>Dates:</strong> October 31, 2026 – January 3, 2027</p>
+        <p><strong>Entry:</strong> Free to visit the market; ice skating requires a separate ticket.</p>
+      </section>
+      <section class="mt-12">
+        <h3 id="market-4" class="mb-4 scroll-mt-nav text-lg font-semibold text-neutral-900 md:text-xl">Trafalgar Square Christmas Market</h3>
+        <p>Although much smaller, the Christmas market at Trafalgar Square is worth a quick visit, especially as it’s only a short walk from Leicester Square. You’ll find a few festive stalls in front of the National Gallery, alongside London’s famous Norwegian Christmas tree.</p>
+        <p>Trafalgar Square is a must-see in London in its own right, so I’d definitely include it in your walk around the area. And while you’re there, I recommend visiting the National Gallery. If the balcony viewing area is accessible during your visit, it offers a lovely opportunity to photograph the Christmas market and the square from above.</p>
+        <p><strong>Dates:</strong> November 6, 2026 – January 3, 2027</p>
+        <p><strong>Entry:</strong> Free</p>
+      </section>
+    </div>
+  </section>
+
+  <section id="food-halls" class="scroll-mt-nav">
+    <div class="mb-5 max-w-3xl text-black md:mb-6">
+      <h2 class="text-xl md:text-2xl font-semibold text-neutral-900 mb-4">Festive Food Halls</h2>
+    </div>
+    <div class="article-prose max-w-3xl text-black/80 [&_p]:mb-5 [&_p:last-child]:mb-0">
+      <section>
+        <h3 id="food-1" class="mb-4 scroll-mt-nav text-lg font-semibold text-neutral-900 md:text-xl">Mercato Mayfair</h3>
+        <p>Mercato Mayfair is one of London’s most unique food halls, set inside the beautiful former St Mark’s Church in Mayfair. You’ll find a variety of international food stalls, bars, and plenty of seating beneath its impressive architecture and stained-glass windows. And honestly, I don’t think I’ve ever seen a food hall inside a church before! It’s quite incredible and definitely worth experiencing.</p>
+        <ArticleImage
+          src={mercatoMayfair}
+          alt="Inside Mercato Mayfair, a food hall in the former St Mark’s Church, decorated for Christmas"
+          caption="Mercato Mayfair inside the former St Mark’s Church"
+          imgClass="aspect-[5/4] object-cover"
+        />
+      </section>
+      <section class="mt-12">
+        <h3 id="food-2" class="mb-4 scroll-mt-nav text-lg font-semibold text-neutral-900 md:text-xl">Seven Dials Market – Covent Garden</h3>
+        <p>If you’re exploring Covent Garden and find yourself looking for somewhere to eat, Seven Dials Market is a great little food stop to keep in mind. Located in the Seven Dials area, just a short walk from Covent Garden, it’s an indoor food market with a variety of food stalls offering different cuisines.</p>
+        <ArticleImage
+          src={sevenDialsMarket}
+          alt="Seven Dials Market decorated with giant snowflakes for Christmas"
+          caption="Seven Dials Market at Christmas"
+          imgClass="aspect-[5/4] object-cover"
+        />
+      </section>
+    </div>
+  </section>
+
+  <section id="activities" class="scroll-mt-nav">
+    <div class="mb-5 max-w-3xl text-black md:mb-6">
+      <h2 class="text-xl md:text-2xl font-semibold text-neutral-900 mb-4">Christmas Activities &amp; Experiences</h2>
+    </div>
+    <div class="article-prose max-w-3xl text-black/80 [&_p]:mb-5 [&_p:last-child]:mb-0">
+      <section>
+        <h3 id="activity-1" class="mb-4 scroll-mt-nav text-lg font-semibold text-neutral-900 md:text-xl">Somerset House – Christmas Ice Skating</h3>
+        <p>Ice skating at Somerset House is one of London’s most iconic Christmas experiences. Every winter, its beautiful historic courtyard is transformed into a festive ice rink, with a spectacular Christmas tree at its center. Even if you don’t plan to skate, it’s worth visiting to enjoy the atmosphere and admire the decorations. For the 2026–27 season, the rink is open from November 11, 2026, to January 10, 2027. If you’d like to skate, make sure to book your session in advance through the <a href="https://www.somersethouse.org.uk/whats-on/skate-somerset-house" target="_blank" rel="noopener noreferrer" class={mapLink}>official Somerset House website</a>.</p>
+        <ArticleImage
+          src={somersetHouseSkating}
+          alt="Ice skaters on the rink in the courtyard of Somerset House"
+          caption="Ice skating at Somerset House"
+          imgClass="aspect-[5/4] object-cover"
+        />
+      </section>
+      <section class="mt-12">
+        <h3 id="activity-2" class="mb-4 scroll-mt-nav text-lg font-semibold text-neutral-900 md:text-xl">Warner Bros. Studio Tour London – Hogwarts in the Snow</h3>
+        <p>If you’re a Harry Potter fan, this is an experience you shouldn’t miss! During the festive season, Warner Bros. Studio Tour London hosts Hogwarts in the Snow, transforming the original film sets into a magical winter wonderland. You’ll get to see the Great Hall decorated for Christmas, the Forbidden Forest covered in frost, and many of the iconic sets from the films dressed with festive details. It’s also a wonderful opportunity to discover how the Harry Potter movies were made and see the original props, costumes, and sets up close.</p>
+        <p><strong>My biggest tip:</strong> Book your tickets well in advance, ideally several weeks before your visit. Popular dates and time slots can sell out quickly, especially during the Christmas season. Always check availability and book directly through the <a href="https://www.wbstudiotour.co.uk/" target="_blank" rel="noopener noreferrer" class={mapLink}>official Warner Bros. Studio Tour website</a> rather than relying on third-party ticket sellers.</p>
+        <ArticleImage
+          src={hogwartsModel}
+          alt="The Hogwarts castle model covered in snow at Warner Bros. Studio Tour London"
+          caption="The Hogwarts castle model in the snow"
+          imgClass="aspect-[5/4] object-cover"
+        />
+        <ArticleImage
+          src={hogwartsChess}
+          alt="Harry and Ron playing wizard chess in the Great Hall, decorated for Christmas"
+          caption="Wizard chess in the Great Hall at Christmas"
+          imgClass="aspect-[4/5] object-cover"
+        />
+      </section>
+      <section class="mt-12">
+        <h3 id="activity-3" class="mb-4 scroll-mt-nav text-lg font-semibold text-neutral-900 md:text-xl">Hyde Park Winter Wonderland</h3>
+        <p>Winter Wonderland is one of London’s biggest Christmas attractions, combining a festive market with fairground rides, roller coasters, ice skating, shows, and plenty of food and drink options. If you’re looking for more than just a traditional Christmas market, it’s worth knowing about. You can even find some impressive rides, including huge roller coasters!</p>
+        <p>I haven’t visited it myself, as I personally don’t like the idea of paying an entrance fee just to walk around a Christmas market. However, keep in mind that ticket prices and entry options depend on the date and time of your visit, with some free entry slots available. I’d recommend checking the <a href="https://hydeparkwinterwonderland.com/" target="_blank" rel="noopener noreferrer" class={mapLink}>official Winter Wonderland website</a> to compare the available dates, time slots, and ticket options before planning your visit.</p>
+        <p><strong>Dates:</strong> November 19, 2026 – January 3, 2027 (closed on Christmas Day).</p>
+      </section>
+      <section class="mt-12">
+        <h3 id="activity-4" class="mb-4 scroll-mt-nav text-lg font-semibold text-neutral-900 md:text-xl">Christmas Afternoon Tea</h3>
+        <p>A Christmas Afternoon Tea is another lovely way to enjoy the festive season in London. Many hotels, restaurants, and beautiful venues offer special seasonal menus, with festive pastries, sandwiches, and freshly baked scones. Here are a few places worth considering:</p>
+        <ul class="list-disc space-y-8 pl-5 marker:text-black/40">
+          <li class="pl-1">
+            <p><strong><a href="https://www.google.com/maps/search/?api=1&query=Engel+Bar+Royal+Exchange+London" target="_blank" rel="noopener noreferrer" class={mapLink}>Engel Bar – The Royal Exchange</a>:</strong> This is one I’d personally recommend! I visited Engel Bar and absolutely loved the afternoon tea. The scones were, without a doubt, the fluffiest I’ve ever tried. Its Christmas Afternoon Tea starts at £50 per person.</p>
+          </li>
+          <li class="pl-1">
+            <p><strong><a href="https://www.google.com/maps/search/?api=1&query=Cellarium+Cafe+Westminster+Abbey+London" target="_blank" rel="noopener noreferrer" class={mapLink}>Cellarium Café – Westminster Abbey</a>:</strong> A lovely option if you’d like to enjoy afternoon tea in a historic setting, with festive menus starting from £42 per person.</p>
+          </li>
+          <li class="pl-1">
+            <p><strong><a href="https://www.google.com/maps/search/?api=1&query=Ginger+Lily+Pan+Pacific+London" target="_blank" rel="noopener noreferrer" class={mapLink}>Pan Pacific London – Ginger Lily Bar &amp; Lounge</a>:</strong> For a more elegant experience, this is another lovely choice, with its festive afternoon tea starting from £68 per person.</p>
+          </li>
+        </ul>
+        <p>I’d recommend checking the menus and booking in advance.</p>
+      </section>
+    </div>
+  </section>
+
+  <section id="where-to-eat" class="scroll-mt-nav">
+    <div class="mb-5 max-w-3xl text-black md:mb-6">
+      <h2 class="text-xl md:text-2xl font-semibold text-neutral-900 mb-4">Where to Eat in London</h2>
+    </div>
+    <div class="article-prose max-w-3xl text-black/80 [&_p]:mb-5 [&_p:last-child]:mb-0">
+      <ul class="list-disc space-y-8 pl-5 marker:text-black/40">
+        <li class="pl-1">
+          <p><strong><a href="https://www.google.com/maps/search/?api=1&query=34+Mayfair+London" target="_blank" rel="noopener noreferrer" class={mapLink}>34 Mayfair</a>:</strong> Spectacular gingerbread house decorations and modern grill cuisine.</p>
+        </li>
+        <li class="pl-1">
+          <p><strong><a href="https://www.google.com/maps/search/?api=1&query=Sketch+Conduit+Street+London" target="_blank" rel="noopener noreferrer" class={mapLink}>Sketch</a>:</strong> Artistic Christmas decorations and elegant European dining.</p>
+        </li>
+        <li class="pl-1">
+          <p><strong><a href="https://www.google.com/maps/search/?api=1&query=SUSHISAMBA+Covent+Garden+London" target="_blank" rel="noopener noreferrer" class={mapLink}>SUSHISAMBA Covent Garden</a>:</strong> Impressive festive ceiling and Japanese-Peruvian-Brazilian fusion.</p>
+        </li>
+        <li class="pl-1">
+          <p><strong><a href="https://www.google.com/maps/search/?api=1&query=Daphnes+Chelsea+London" target="_blank" rel="noopener noreferrer" class={mapLink}>Daphne’s Chelsea</a>:</strong> Beautiful Christmas decorations and authentic Italian cuisine.</p>
+        </li>
+        <li class="pl-1">
+          <p><strong><a href="https://www.google.com/maps/search/?api=1&query=Brasserie+of+Light+Selfridges+London" target="_blank" rel="noopener noreferrer" class={mapLink}>Brasserie of Light</a>:</strong> Sparkling festive interiors and modern European dishes.</p>
+        </li>
+        <li class="pl-1">
+          <p><strong><a href="https://www.google.com/maps/search/?api=1&query=The+Mayfair+Chippy+London" target="_blank" rel="noopener noreferrer" class={mapLink}>The Mayfair Chippy</a>:</strong> Traditional British fish and chips, with locations in Mayfair and Knightsbridge.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="where-to-stay" class="scroll-mt-nav">
+    <div class="mb-5 max-w-3xl text-black md:mb-6">
+      <h2 class="text-xl md:text-2xl font-semibold text-neutral-900 mb-4">Where to Stay in London</h2>
+    </div>
+    <div class="article-prose max-w-3xl text-black/80 [&_p]:mb-5 [&_p:last-child]:mb-0">
+      <h3 class="mb-4 text-lg font-semibold text-neutral-900 md:text-xl">Luxury Stays</h3>
+      <ul class="list-disc space-y-8 pl-5 marker:text-black/40">
+        <li class="pl-1">
+          <p><strong><a href="https://www.booking.com/hotel/gb/claridge-s.html" target="_blank" rel="noopener noreferrer sponsored" class={mapLink}>Claridge’s – Mayfair</a>:</strong> An iconic London hotel offering timeless luxury and exceptional service.</p>
+        </li>
+        <li class="pl-1">
+          <p><strong><a href="https://www.booking.com/hotel/gb/pan-pacific-london.html" target="_blank" rel="noopener noreferrer sponsored" class={mapLink}>Pan Pacific London – City of London</a>:</strong> Contemporary luxury, exceptional wellness facilities, and a stunning infinity pool.</p>
+        </li>
+        <li class="pl-1">
+          <p><strong><a href="https://www.booking.com/hotel/gb/cafe-royal.html" target="_blank" rel="noopener noreferrer sponsored" class={mapLink}>Hotel Café Royal – Regent Street</a>:</strong> Elegant luxury in one of London’s most central locations.</p>
+        </li>
+      </ul>
+      <h3 class="mt-12 mb-4 text-lg font-semibold text-neutral-900 md:text-xl">Boutique &amp; Characterful Stays</h3>
+      <ul class="list-disc space-y-8 pl-5 marker:text-black/40">
+        <li class="pl-1">
+          <p><strong><a href="https://www.booking.com/hotel/gb/kimpton-fitzroy-london.html" target="_blank" rel="noopener noreferrer sponsored" class={mapLink}>Kimpton Fitzroy London – Bloomsbury</a>:</strong> A beautiful historic hotel with impressive architecture and distinctive character.</p>
+        </li>
+        <li class="pl-1">
+          <p><strong><a href="https://www.booking.com/hotel/gb/the-ampersand.html" target="_blank" rel="noopener noreferrer sponsored" class={mapLink}>The Ampersand Hotel – South Kensington</a>:</strong> A stylish boutique hotel with unique interiors and playful design.</p>
+        </li>
+        <li class="pl-1">
+          <p><strong><a href="https://www.booking.com/hotel/gb/the-soho.html" target="_blank" rel="noopener noreferrer sponsored" class={mapLink}>The Soho Hotel – Soho</a>:</strong> Artistic interiors, distinctive design, and a fantastic central location.</p>
+        </li>
+      </ul>
+      <h3 class="mt-12 mb-4 text-lg font-semibold text-neutral-900 md:text-xl">Smart Stays</h3>
+      <ul class="list-disc space-y-8 pl-5 marker:text-black/40">
+        <li class="pl-1">
+          <p><strong><a href="https://www.booking.com/hotel/gb/apexcityoflondonhotel.html" target="_blank" rel="noopener noreferrer sponsored" class={mapLink}>Apex City of London Hotel – City of London</a>:</strong> Comfortable four-star accommodation in a convenient central location.</p>
+        </li>
+        <li class="pl-1">
+          <p><strong><a href="https://www.booking.com/hotel/gb/london-wall.html" target="_blank" rel="noopener noreferrer sponsored" class={mapLink}>Clayton Hotel London Wall – City of London</a>:</strong> Modern four-star hotel with comfortable rooms and excellent guest reviews.</p>
+        </li>
+        <li class="pl-1">
+          <p><strong><a href="https://www.booking.com/hotel/gb/park-plaza-county-hall.html" target="_blank" rel="noopener noreferrer sponsored" class={mapLink}>Park Plaza County Hall London – South Bank</a>:</strong> A well-located hotel near the London Eye, with excellent guest ratings.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="faq" class="scroll-mt-nav">
+    <div class="mb-5 max-w-3xl text-black md:mb-6">
+      <h2 class="text-xl md:text-2xl font-semibold text-neutral-900 mb-4">Q&amp;A – Christmas in London 2026</h2>
+    </div>
+    <div class="article-prose max-w-3xl text-black/80 [&_p]:mb-5 [&_p:last-child]:mb-0 space-y-6">
+      <div id="faq-0" class="scroll-mt-nav">
+        <h3 class="mb-2 text-black">1. When is the best time to visit London for Christmas?</h3>
+        <p>The best time to visit London for Christmas is from late November to mid-December. By then, most Christmas lights, markets, and festive attractions are open, allowing you to enjoy the full Christmas atmosphere. If you’d prefer fewer crowds, consider visiting on weekdays, especially in late November or early December. Weekends and the days leading up to Christmas tend to be much busier.</p>
+      </div>
+      <div id="faq-1" class="scroll-mt-nav">
+        <h3 class="mb-2 text-black">2. How many days do you need in London at Christmas?</h3>
+        <p>I’d recommend spending at least 3 days in London to experience the city’s main Christmas highlights. This gives you enough time to explore the Christmas markets, admire the festive decorations, enjoy some Christmas shopping, and visit a few of London’s iconic attractions.</p>
+      </div>
+      <div id="faq-2" class="scroll-mt-nav">
+        <h3 class="mb-2 text-black">3. Is London worth visiting at Christmas?</h3>
+        <p>Absolutely! London is one of the most beautiful cities to visit during the Christmas season. From its spectacular Christmas lights and beautifully decorated streets to its charming markets, festive shop windows, and seasonal experiences, there’s something magical around almost every corner. It’s a wonderful destination if you love Christmas and enjoy exploring a city during the festive season.</p>
+      </div>
+      <div id="faq-3" class="scroll-mt-nav">
+        <h3 class="mb-2 text-black">4. Are Christmas markets in London free to enter?</h3>
+        <p>Most Christmas markets in London are free to visit, including Leicester Square, Trafalgar Square, and Winter by the River. However, some Christmas attractions, such as Hyde Park Winter Wonderland, require an entry ticket, while activities like ice skating usually have separate fees. It’s always worth checking the official websites before your visit.</p>
+      </div>
+      <div id="faq-4" class="scroll-mt-nav">
+        <h3 class="mb-2 text-black">5. Is London expensive to visit at Christmas?</h3>
+        <p>London can be quite expensive during the Christmas season, particularly when it comes to accommodation, restaurants, and popular festive experiences. Hotel prices can increase significantly during busy periods, especially on weekends and around Christmas and New Year’s Eve. However, you can still enjoy plenty of free experiences, including Christmas lights, decorations, and most Christmas markets. Booking your accommodation and activities in advance can also help you manage your budget.</p>
+      </div>
+      <div id="faq-5" class="scroll-mt-nav">
+        <h3 class="mb-2 text-black">6. What is the weather like in London in December?</h3>
+        <p>December in London is generally cold, damp, and often cloudy, with average temperatures ranging from around 3°C to 8°C (37°F to 46°F). Rain is quite common, while snowfall is relatively rare. Days are also shorter, with sunset usually taking place around 4 pm. Make sure to pack a warm coat, comfortable shoes, and an umbrella so you’re prepared for changing weather.</p>
+      </div>
+      <div id="faq-6" class="scroll-mt-nav">
+        <h3 class="mb-2 text-black">7. Is London very crowded during the Christmas season?</h3>
+        <p>Yes, London can get extremely busy during the Christmas season, especially on weekends and in the weeks leading up to Christmas. Popular areas such as Oxford Street, Regent Street, Covent Garden, and Leicester Square can become particularly crowded, especially in the evenings when the Christmas lights are on. If you’d prefer a more relaxed experience, try visiting popular spots early in the morning or planning your sightseeing on weekdays.</p>
+      </div>
+      <div id="faq-7" class="scroll-mt-nav">
+        <h3 class="mb-2 text-black">8. Are shops, restaurants, and attractions open on Christmas Day?</h3>
+        <p>Most shops, major attractions, and museums in London are closed on Christmas Day (December 25). Large shops are required by law to close, while most public transport services, including the Underground and buses, do not operate. However, some restaurants, pubs, and hotel restaurants remain open, usually with special Christmas menus and advance reservations. A few sightseeing tours and river cruises also operate, so it’s best to plan ahead if you’re spending Christmas Day in London.</p>
+      </div>
+      <div id="faq-8" class="scroll-mt-nav">
+        <h3 class="mb-2 text-black">9. What is the best area to stay in London during Christmas?</h3>
+        <p>Covent Garden is one of the best areas to stay in London during Christmas, especially if it’s your first visit. It’s centrally located, surrounded by beautiful Christmas decorations, and within walking distance of Leicester Square, Trafalgar Square, Soho, and many of London’s main festive attractions.</p>
+        <p>If you’re looking for luxury hotels and easy access to the famous Christmas lights and shopping streets, Mayfair is another excellent option.</p>
+        <p>For a quieter central location, consider Bloomsbury, which offers convenient access to the West End while being slightly away from the busiest tourist areas.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="before-you-go" class="scroll-mt-nav">
+    <div class="article-prose max-w-3xl text-black/80">
+      <ArticleClosingNote label="Before you go">
+        <p>Christmas in London truly won’t disappoint you! It’s every bit as magical as it looks in photos and videos, if not even more beautiful in person. However, keep in mind that Christmas is one of the busiest times of the year in London, so be prepared for large crowds, busy streets, and a little waiting here and there. My biggest tip is to bring plenty of patience, take your time, and enjoy the atmosphere. Once you embrace the festive buzz, you’ll get to experience just how magical London really is at Christmas!</p>
+      </ArticleClosingNote>
+    </div>
+  </section>
+  <section slot="before-footer" class="mx-auto w-full max-w-6xl px-4 md:pr-10 md:pl-0 pb-16 md:pb-20">
+    <h2 class="mb-8 md:mb-10">You may also like</h2>
+    <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 sm:gap-10 lg:grid-cols-3">
+      {relatedArticles.map((related) => (
+        <ArticlePreviewCard {...related} />
+      ))}
+    </div>
+  </section>
+</ArticlePage>

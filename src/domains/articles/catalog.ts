@@ -46,11 +46,13 @@ import articleGlasgowCard from '@/assets/articles/glasgow/things-to-do-in-glasgo
 import articleGlasgowHero from '@/assets/articles/glasgow/burrell-collection-glasgow.webp';
 import articleHarryPotterEdinburghCard from '@/assets/articles/edinburgh/harry-potter-in-edinburgh-card.webp';
 import articleHarryPotterEdinburghHero from '@/assets/articles/edinburgh/victoria-street-christmas-lights-night.webp';
+import articleChristmasLondonCard from '@/assets/articles/london/christmas-in-london-card.webp';
+import articleChristmasLondonHero from '@/assets/articles/london/covent-garden-christmas-decorations.webp';
 import type { DestinationSlug } from '@/domains/destinations/catalog';
 import { pageUrl } from '@/lib/site';
 
 
-export type ArticleSlug = 'bali-7-day-itinerary' | 'bali-cafes' | 'bali-belly' | 'bali-travel-tips' | 'bali-where-to-stay' | 'bruges-christmas-markets' | 'christmas-in-paris' | 'munduk-moding-plantation-review' | 'bruges-guide' | 'hong-kong-first-trip' | 'katsuoji-temple-from-osaka' | 'kyoto-itinerary' | 'mt-fuji-day-trip-from-tokyo' | 'kamakura-day-trip-from-tokyo' | 'nara-day-trip-from-kyoto' | 'osaka-1-day-itinerary' | 'parga-1-day' | 'rhodes-itinerary' | 'tokyo-cafes' | 'tokyo-parks' | 'tokyo-temples' | 'tokyo-5-day-itinerary' | 'tokyo-where-to-stay' | 'tokyo-things-to-do' | 'things-to-do-in-oslo' | 'things-to-do-in-paris' | 'things-to-do-in-bangkok' | '3-day-bangkok-itinerary' | 'things-to-do-in-edinburgh-on-a-rainy-day' | 'things-to-do-in-edinburgh' | 'best-bookshops-in-edinburgh' | 'things-to-do-in-glasgow' | 'harry-potter-in-edinburgh';
+export type ArticleSlug = 'bali-7-day-itinerary' | 'bali-cafes' | 'bali-belly' | 'bali-travel-tips' | 'bali-where-to-stay' | 'bruges-christmas-markets' | 'christmas-in-paris' | 'munduk-moding-plantation-review' | 'bruges-guide' | 'hong-kong-first-trip' | 'katsuoji-temple-from-osaka' | 'kyoto-itinerary' | 'mt-fuji-day-trip-from-tokyo' | 'kamakura-day-trip-from-tokyo' | 'nara-day-trip-from-kyoto' | 'osaka-1-day-itinerary' | 'parga-1-day' | 'rhodes-itinerary' | 'tokyo-cafes' | 'tokyo-parks' | 'tokyo-temples' | 'tokyo-5-day-itinerary' | 'tokyo-where-to-stay' | 'tokyo-things-to-do' | 'things-to-do-in-oslo' | 'things-to-do-in-paris' | 'things-to-do-in-bangkok' | '3-day-bangkok-itinerary' | 'things-to-do-in-edinburgh-on-a-rainy-day' | 'things-to-do-in-edinburgh' | 'best-bookshops-in-edinburgh' | 'things-to-do-in-glasgow' | 'harry-potter-in-edinburgh' | 'christmas-in-london';
 
 export interface Article {
   slug: ArticleSlug;
@@ -696,6 +698,25 @@ export const articles: readonly Article[] = [
       "J.K. Rowling wrote parts of the Harry Potter books while living in Edinburgh, and the city itself seems to have the perfect setting for a magical story. Its medieval streets, centuries-old buildings, Gothic architecture, hidden alleyways, and slightly dark and mysterious atmosphere make you feel as if you’ve stepped back in time. Walking through some parts of the city, it’s easy to imagine yourself in the wizarding world!",
     ],
     lead: 'Harry Potter places to visit in Edinburgh, from Victoria Street and Greyfriars Kirkyard to The Elephant House, plus magical shops for fans.',
+  },
+  {
+    slug: 'christmas-in-london',
+    destinationSlug: 'england',
+    category: 'ENGLAND',
+    title: 'Christmas in London 2026: The Ultimate Guide',
+    carouselTitle: 'Christmas in London 2026: The Ultimate Guide',
+    breadcrumbTitle: 'Christmas in London',
+    metaLabel: 'England',
+    alt: 'Giant golden bells and red baubles hanging in Covent Garden at Christmas',
+    image: articleChristmasLondonCard,
+    lcpImage: articleChristmasLondonHero,
+    publishedDate: '5 December 2026',
+    dateLabel: 'Published',
+    intro: [
+      "London truly knows how to do Christmas. From the moment the festive season begins, the city transforms into a magical winter destination, with sparkling Christmas lights, beautifully decorated streets, charming markets and festive experiences waiting to be discovered around almost every corner.",
+      "What makes Christmas in London so special is that you never know what you’ll find around the next corner. It feels as though Christmas markets pop up everywhere, even in the smallest squares, while every neighbourhood has its own festive charm. From wandering through illuminated streets and discovering beautiful Christmas decorations to enjoying ice skating, seasonal treats and cosy festive spots, there is so much to experience. Whether it’s your first visit or you’re returning for another Christmas in London, this guide will help you discover the best of the city and make the most of your festive getaway.",
+    ],
+    lead: 'The ultimate guide to Christmas in London 2026: Christmas lights, festive photo spots, Christmas markets, ice skating, afternoon tea, where to eat and where to stay.',
   },
 ] as const;
 

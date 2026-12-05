@@ -6,11 +6,12 @@ import greeceHero from '@/assets/heroes/destination-greece.webp';
 import japanHero from '@/assets/heroes/destination-japan.webp';
 import hongKongHero from '@/assets/articles/hong-kong/hong-kong-victoria.webp';
 import norwayHero from '@/assets/articles/norway/norway.webp';
+import englandHero from '@/assets/articles/london/tower-bridge-london-england.webp';
 import scotlandHero from '@/assets/articles/edinburgh/calton-hill-scotland.webp';
 import thailandHero from '@/assets/heroes/destination-thailand.webp';
 import { pageUrl } from '@/lib/site';
 
-export type DestinationSlug = 'bali' | 'belgium' | 'france' | 'greece' | 'hong-kong' | 'japan' | 'norway' | 'scotland' | 'thailand';
+export type DestinationSlug = 'bali' | 'belgium' | 'england' | 'france' | 'greece' | 'hong-kong' | 'japan' | 'norway' | 'scotland' | 'thailand';
 
 export interface Destination {
   slug: DestinationSlug;
@@ -49,6 +50,18 @@ export const destinations: readonly Destination[] = [
     seoTitle: 'Belgium — Voyaflair',
     seoDescription:
       'Travel guides and notes from Belgium — medieval Bruges, canals, chocolate, and quiet corners worth discovering.',
+  },
+  {
+    slug: 'england',
+    name: 'England',
+    region: 'Europe',
+    cardDescription: 'Festive streets, iconic landmarks and charming Christmas markets',
+    description:
+      'From London’s sparkling Christmas lights and festive markets to its iconic landmarks and charming neighbourhoods, England has plenty to discover. This page brings together travel guides and notes from England, starting with London.',
+    heroImage: englandHero,
+    seoTitle: 'England — Voyaflair',
+    seoDescription:
+      'Travel guides and notes from England — London at Christmas, festive markets, iconic landmarks and city views.',
   },
   {
     slug: 'france',
