@@ -218,7 +218,12 @@ This article may contain affiliate links, meaning I may earn a small commission 
     if (target) {
       // Never split a side-by-side photo grid: place the box after the whole grid
       const photoGrid = target.closest(".grid");
-      (photoGrid && main.contains(photoGrid) ? photoGrid : target).insertAdjacentElement("afterend", anchor);
+      let spot: Element = photoGrid && main.contains(photoGrid) ? photoGrid : target;
+      // Keep photos with the paragraph above them: place the box after any photos that follow
+      while (spot.nextElementSibling?.matches("figure, .grid")) {
+        spot = spot.nextElementSibling;
+      }
+      spot.insertAdjacentElement("afterend", anchor);
     }
 
     anchor.classList.remove("hidden");
